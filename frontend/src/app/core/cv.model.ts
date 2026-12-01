@@ -1,0 +1,4 @@
+export interface CvExperience { customer:string; from:string; to:string; location:string; role:string; project:string; responsibilities:string[]; environment:string[]; }
+export interface CvData { general:{title:string;address:string;phone:string;email:string;linkedin:string;birthDate?:string}; intro:string; skills:{category:string;items:string[]}[]; experiences:CvExperience[]; sections:Record<string,boolean>; }
+export interface CvProfile { id?:number; version?:number; slug:string; name:string; published:boolean; layoutId:string; data:CvData; createdAt?:string; updatedAt?:string; shareUrl?:string|null; }
+export const emptyCv=():CvProfile=>({slug:'',name:'',published:false,layoutId:'approved-modern',data:{general:{title:'',address:'',phone:'',email:'',linkedin:''},intro:'',skills:[],experiences:[],sections:{intro:true,skills:true,experience:true}}});

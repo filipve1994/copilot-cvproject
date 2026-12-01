@@ -1,0 +1,35 @@
+{
+  "realm": "cv-studio",
+  "enabled": true,
+  "displayName": "CV Studio Demo",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "roles": {"realm": [{"name": "CV_EDITOR", "description": "Create and manage owned CV profiles"}, {"name": "CV_ADMIN", "description": "Manage all CV profiles"}]},
+  "clients": [{
+    "clientId": "cv-studio-frontend",
+    "name": "CV Studio Angular",
+    "enabled": true,
+    "protocol": "openid-connect",
+    "publicClient": true,
+    "standardFlowEnabled": true,
+    "directAccessGrantsEnabled": false,
+    "implicitFlowEnabled": false,
+    "rootUrl": "http://localhost:4200",
+    "baseUrl": "http://localhost:4200",
+    "redirectUris": ["http://localhost:4200/*"],
+    "webOrigins": ["http://localhost:4200"],
+    "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "http://localhost:4200/*"}
+  }],
+  "users": [{
+    "username": "demo",
+    "enabled": true,
+    "email": "demo@example.test",
+    "emailVerified": true,
+    "firstName": "Demo",
+    "lastName": "Editor",
+    "credentials": [{"type": "password", "value": "demo", "temporary": false}],
+    "realmRoles": ["CV_EDITOR"]
+  }]
+}
